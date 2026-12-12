@@ -12,7 +12,9 @@
     "text to speech",
     "tts",
     "videos",
-    "narration"
+    "narration",
+    "voice cloning",
+    "voiceover"
   ],
   "aliases": [
     "Coqui",

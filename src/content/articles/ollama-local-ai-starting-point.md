@@ -10,12 +10,18 @@
     "computer",
     "model",
     "llm",
-    "offline"
+    "offline",
+    "chat",
+    "chatbot",
+    "write"
   ],
   "aliases": [
     "Ollama"
   ],
-  "replaces": [],
+  "replaces": [
+    "ChatGPT",
+    "LM Studio"
+  ],
   "sources": [
     {
       "id": "repo",

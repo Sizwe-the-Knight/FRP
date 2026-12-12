@@ -32,7 +32,7 @@ Dependencies are already installed for this workspace. For a future clean instal
 - [Editorial collection](src/content/articles/) and [schema](src/lib/editorial-schema.ts): the single source of article text, search metadata, creator attribution, source links and requirements.
 - [Magazine](src/pages/explore.astro), [article route](src/pages/articles/[slug].astro) and [setup guide](src/pages/setup.astro): static routes with small interactive islands for search, comparison and copy-link.
 - [Publishing guide](docs/publishing.md): add, feature, reorder, archive or withdraw articles without changing homepage components.
-- [Community configuration](src/config/community.ts) and [contribution instructions](CONTRIBUTING.md): approved contact destinations remain unset; Issue Forms are prepared for future publication.
+- [Community configuration](src/config/community.ts) and [contribution instructions](CONTRIBUTING.md): suggestions and corrections go to GitHub Issues; there is no non-GitHub contact yet.
 - [Global CSS](src/styles/magicpath-global.css): preserved MagicPath host styling and Tailwind reset.
 - [Original archive](reference/magicpath/approved-revision/PROVENANCE.md): pinned revision and provenance; private pending licensing review.
 - [Phase 1 verification](docs/phase-1-verification.md) and [Phase 1.1 verification](docs/phase-1.1-verification.md): checks, intentional differences, and comparison limits.

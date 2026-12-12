@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { articleSchema } from '../src/lib/editorial-schema.ts';
 import { searchArticles } from '../src/lib/discovery.ts';
-import { compareRequirements, emptyDevice } from '../src/lib/compatibility.ts';
+import { compareRequirements, emptyDevice, verdict } from '../src/lib/compatibility.ts';
 import { hasPublicBody, isDiscoverable } from '../src/lib/publication.ts';
 const articles = readdirSync('src/content/articles').filter(f=>f.endsWith('.md')).map(file=>{
   const raw=JSON.parse(readFileSync('src/content/articles/'+file,'utf8').split(/^---\s*$/m)[1]);
@@ -36,4 +36,26 @@ test('unknown and incomplete device information cannot pass compatibility',()=>{
   assert.equal(compareRequirements(wan,{...emptyDevice,vram:'8'}).find(f=>f.label==='Dedicated GPU memory').status,'mismatch');
   assert.equal(compareRequirements(wan,{...emptyDevice,vram:'12'}).find(f=>f.label==='Dedicated GPU memory').status,'checked');
   assert.ok(compareRequirements(r,{...emptyDevice,ram:'64',os:'Windows',architecture:'x64'}).some(f=>f.status==='unknown'));
+});
+test('everyday searches find the right article; tools FRP has not covered find nothing',()=>{
+  for(const [query,slug] of [['video editor with no watermark','shotcut'],['Adobe Premiere alternative','shotcut'],['cap cut','shotcut'],['chatgpt alternative','ollama'],['AI on my laptop','ollama'],['clone my voice','coqui'],['Eleven Labs','coqui'],['voice over for youtube','coqui'],['AI video generator','wan21']])assert.ok(searchArticles(articles,query)[0]?.article.slug.startsWith(slug),query);
+  for(const query of ['free alternative to Photoshop','free music maker','Pro Tools','adobe illustrator','github copilot alternative','best alternative'])assert.deepEqual(searchArticles(articles,query).map(r=>r.article.slug),[],query);
+  assert.match(searchArticles(articles,'CapCut')[0].reason,/alternative to CapCut, not an identical/);
+});
+test('verdict says yes only when the documented basics are met',()=>{
+  const r=shotcut.requirements; const level=(requirements,device)=>verdict(requirements,{...emptyDevice,...device}).level;
+  const pc={os:'Windows',architecture:'x64',ram:'8'};
+  assert.equal(level(r,pc),'good');
+  assert.equal(level(r,{...pc,ram:'2'}),'no');
+  assert.equal(level(r,{...pc,architecture:'x86'}),'no');
+  assert.equal(level(r,{...pc,ram:''}),'partial');
+  assert.deepEqual(verdict(r,{...emptyDevice,...pc,ram:''}).supply,['RAM']);
+  assert.equal(level(r,{}),'unknown');
+  assert.equal(level(r,{...pc,os:'Other'}),'unknown');
+  const requirementsOf=slug=>articles.find(a=>a.slug.startsWith(slug)).requirements;
+  const monster={os:'Linux',architecture:'x64',ram:'128',storage:'4000',vram:'24'};
+  for(const slug of ['wan21','coqui'])assert.equal(level(requirementsOf(slug),monster),'partial',slug);
+  assert.equal(level(requirementsOf('wan21'),{...monster,vram:'8'}),'no');
+  assert.equal(level(requirementsOf('ollama'),{...monster,os:'Windows'}),'partial');
+  assert.equal(level(requirementsOf('ollama'),monster),'unknown');
 });

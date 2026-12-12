@@ -15,7 +15,12 @@
     "Shotcut"
   ],
   "replaces": [
-    "CapCut"
+    "CapCut",
+    "Premiere Pro",
+    "DaVinci Resolve",
+    "Final Cut Pro",
+    "iMovie",
+    "Filmora"
   ],
   "sources": [
     {

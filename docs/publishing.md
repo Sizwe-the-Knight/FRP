@@ -29,7 +29,7 @@ For an end-to-end publication-status test, `npm.cmd run test:publication` create
 - Set `featured: true` for the homepage cover. If several are marked, the lowest `order` wins; if none are marked, the first published entry is used.
 - Lower `order` values appear first. The homepage takes Fresh Drops entries, the first two Current entries and the first Boiling Point/Evaporated entry. The magazine lists every eligible entry under its assigned labels.
 - Choose an existing `art` motif (`flower`, `folder`, `flame`, `evaporated`) and `color` (`pink`, `lime`, `orange`, `purple`). No new image download is needed.
-- `categories`, `keywords`, `aliases`, `replaces` and `repositoryUrl` help discovery. `replaces` means a possible alternative to investigate, not proven feature equivalence. Search does not read remote repositories.
+- `categories`, `keywords`, `aliases`, `replaces` and `repositoryUrl` help discovery. `replaces` means a possible alternative to investigate, not proven feature equivalence; search results say so. List each product by the name people type (`Premiere Pro`, `CapCut`), since an exact name always finds the article. Search does not read remote repositories.
 
 ## Archive, withdraw or reorganize
 
@@ -54,7 +54,7 @@ The MVP compares numeric thresholds and listed architecture only. It displays OS
 
 ## Contact options and publication boundary
 
-Configure only owner-approved destinations in [community.ts](../src/config/community.ts). `repository` enables GitHub suggestion/correction links. `alternative` enables a labelled HTTPS contact page or mailto link for people without GitHub. Both are currently null; no address has been invented or published. [Issue forms](../.github/ISSUE_TEMPLATE/) are prepared but not live.
+Configure only owner-approved destinations in [community.ts](../src/config/community.ts). `repository` enables GitHub suggestion/correction links. `alternative` enables a labelled HTTPS contact page or mailto link for people without GitHub. `repository` points to the public FRP repository, so the [issue forms](../.github/ISSUE_TEMPLATE/) are live. `alternative` is still null.
 
 Keep submissions as suggestions until reviewed; nothing auto-publishes. Review licence/ownership claims and disclose conflicts. See [CONTRIBUTING](../CONTRIBUTING.md).
 

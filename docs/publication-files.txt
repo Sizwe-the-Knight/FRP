@@ -16,6 +16,8 @@ docs/publication-files.txt
 docs/publishing.md
 package-lock.json
 package.json
+public/icon.png
+public/share.png
 public/third-party-notices/Bricolage-Grotesque-OFL.txt
 public/third-party-notices/DM-Sans-OFL.txt
 public/third-party-notices/UnifrakturCook-OFL.txt

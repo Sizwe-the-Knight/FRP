@@ -15,7 +15,7 @@ const visible = hasPublicBody(article);
 const rendered = visible ? await render(entry) : null;
 const Content = rendered?.Content;
 ---
-<EditorialLayout title={visible ? article.title : 'Article withdrawn'} description={visible ? article.description : 'This article has been withdrawn.'} noindex={!visible}>
+<EditorialLayout title={visible ? article.title : 'Article withdrawn'} description={visible ? article.description : 'This article has been withdrawn.'} noindex={!visible} type={visible ? 'article' : 'website'}>
   {visible ? <article class="article-page">
     <header class={`article-heading ${article.color}`}><span class="frp-eyebrow">{article.sections.join(' / ')} · {article.kind}</span><h1>{article.title}</h1><p>{article.description}</p><p class="article-byline">By {article.author} · Sources reviewed <time datetime={article.reviewed!}>{article.reviewed}</time></p></header>
     <div class="article-reading">

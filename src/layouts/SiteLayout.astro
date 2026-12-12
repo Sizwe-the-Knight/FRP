@@ -1,20 +1,36 @@
 ---
 import '../styles/magicpath-global.css';
 import '../styles/fonts.css';
-interface Props { title?: string; description?: string; noindex?: boolean; }
+import { withBase } from '../lib/paths';
+interface Props { title?: string; description?: string; noindex?: boolean; type?: 'website' | 'article'; }
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const { title = 'FRP — Free-Range Picks', description = "The cool stuff you saw online, explained for the rest of us. Discover independent tools, open-source projects, and what's actually worth trying.", noindex = false } = Astro.props;
+const { title = 'FRP — Free-Range Picks', description = "The cool stuff you saw online, explained for the rest of us. Discover independent tools, open-source projects, and what's actually worth trying.", noindex = false, type = 'website' } = Astro.props;
+// Share cards need absolute URLs, so the image is only announced when the public site address is configured.
+const shareImage = Astro.site ? new URL(withBase('/share.png'), Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href={withBase('/icon.png')} />
+    <link rel="apple-touch-icon" href={withBase('/icon.png')} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content="Free-Range Picks" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && !noindex && <meta property="og:url" content={canonical} />}
+    {shareImage && <>
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Learn You Something. The cool stuff you saw online, explained for the rest of us." />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     <title>{title}</title>
   </head>
   <body><div id="root"><slot /></div></body>

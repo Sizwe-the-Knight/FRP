@@ -11,14 +11,18 @@
     "generator",
     "generation",
     "text to video",
-    "make videos"
+    "make videos",
+    "image to video"
   ],
   "aliases": [
     "Wan",
     "Wan2.1",
     "Wan 2.1"
   ],
-  "replaces": [],
+  "replaces": [
+    "Sora",
+    "Runway"
+  ],
   "sources": [
     {
       "id": "repo",

@@ -88,6 +88,10 @@
 .comparison-result ul { list-style:none; padding:0; }
 .comparison-result li { border-top:1px solid var(--ink); padding:16px 0; }
 .comparison-result p { margin:10px 0; line-height:1.7; }
+.setup-comparison .verdict-headline { display:inline-block; font-size:clamp(24px,3vw,34px); line-height:1.15; letter-spacing:-.03em; padding:12px 18px; border:2px solid var(--ink); background:white; }
+.setup-comparison .verdict-good .verdict-headline,.setup-comparison .verdict-partial .verdict-headline { background:var(--lime); }
+.setup-comparison .verdict-partial .verdict-headline { border-style:dashed; }
+.setup-comparison .verdict-no .verdict-headline { background:var(--orange); }
 .contribution-steps { background:var(--pink); border:3px solid var(--ink); padding:25px; }
 @media(max-width:1050px){.magazine-grid,.equipment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }}
 @media(max-width:680px){
