@@ -1,7 +1,10 @@
 name: FRP Pages
 
-# Manual only. Creating/pushing the repository never deploys automatically.
+# Every push to main publishes the site once the checks below pass. It can also be run by hand.
+# To pause publishing, unset the FRP_PAGES_ENABLED repository variable.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

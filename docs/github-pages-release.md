@@ -12,7 +12,7 @@ In repository **Settings → Secrets and variables → Actions → Variables**, 
 | --- | --- |
 | `FRP_SITE` | Actual HTTPS origin, such as `https://<actual-owner>.github.io`, without a repository path. No example hostname is configured in source. |
 | `FRP_BASE` | Exact case-sensitive repository path, including both slashes (for example `/FRP/` only if that is the actual repository name). Use `/` for an owner site or a custom domain at its root. |
-| `FRP_PAGES_ENABLED` | Leave unset until ready; set to `true` to permit a manually requested deployment. |
+| `FRP_PAGES_ENABLED` | Leave unset until ready; set to `true` to let pushes to `main` publish the site. Unset it to pause publishing. |
 
 The workflow sets `FRP_HOSTING=github-pages`; this switches Privacy to its production hosting disclosure. Local defaults remain `/`, no canonical URL, and preview wording. Configured builds generate canonical URLs with the base path. Copy-link already uses the current origin and pathname, so it preserves the project path and excludes query/device context.
 
@@ -45,8 +45,8 @@ Adding a remote and pushing are separate publication actions; use the actual rep
 
 1. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. Do not select workspace/branch publishing.
 2. Configure the variables above. Restrict the `github-pages` environment to `main` and restrict repository write access. Leave `FRP_PAGES_ENABLED` unset until the destination and content are reviewed.
-3. Set the flag to `true`, then **Actions → FRP Pages → Run workflow → main**. There is no push trigger. The workflow uses read-only source access, Node 24.21.0, `npm ci`, existing Astro/type checks, editorial tests and publication verification. The latter finishes with a clean production build. Only successful `dist/` is uploaded; only the deploy job receives Pages/OIDC write permissions.
+3. Set the flag to `true`, then **Actions → FRP Pages → Run workflow → main**. Since 12 December 2026, every push to `main` also starts this workflow by itself; if any check fails, the live site stays as it was. The workflow uses read-only source access, Node 24.21.0, `npm ci`, existing Astro/type checks, editorial tests and publication verification. The latter finishes with a clean production build. Only successful `dist/` is uploaded; only the deploy job receives Pages/OIDC write permissions.
 4. After deployment, confirm the actual Pages URL, article navigation, search, setup selection, local fonts, legal pages and copy links. In Pages settings enable/confirm **Enforce HTTPS** when available. No host settings can be verified before a repository exists.
-5. Enable Dependabot alerts and secret scanning/push protection where available. To stop subsequent releases, unset the enable flag. For rollback, revert the faulty commit to the last known-good version and manually run the same verified workflow. No database recovery is needed.
+5. Enable Dependabot alerts and secret scanning/push protection where available. To stop subsequent releases, unset the enable flag. For rollback, revert the faulty commit to the last known-good version and push it, which runs the same verified workflow. No database recovery is needed.
 
 The configuration follows [Astro's official GitHub Pages guidance](https://docs.astro.build/en/guides/deploy/github/), using explicit npm steps to retain FRP's existing checks and lockfile installation. New Markdown internal links should use relative destinations that resolve from the article URL; do not add host-root `/articles/...` links inside Markdown for a project-path deployment.
