@@ -1,5 +1,6 @@
 // Draws the 1200x630 preview image that X, WhatsApp and others show for each article link.
 // Run on Windows after adding an article or changing a title: npm.cmd run share-images
+// The bottom-left corner stays empty because X puts the link title there.
 // Uses the installed Microsoft Edge; set FRP_BROWSER to another Chromium browser if needed.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -26,9 +27,9 @@ body{width:1200px;height:630px;background:${colors[color] ?? colors.pink};color:
 .card{position:absolute;left:56px;right:68px;top:118px;height:372px;background:#f6f2e6;border:5px solid #15141c;box-shadow:12px 12px 0 #15141c;display:flex;align-items:center;padding:44px 52px 30px}
 h1{font-family:B;font-weight:800;font-size:${title.length > 48 ? 74 : 92}px;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
 .section{position:absolute;left:84px;top:54px;background:#2748f8;color:#cbff29;border:5px solid #15141c;box-shadow:7px 7px 0 #15141c;font-family:U;font-size:66px;line-height:1;padding:12px 28px 20px;transform:rotate(-2.5deg)}
-.bar{position:absolute;left:0;right:0;bottom:0;height:88px;background:#15141c;color:#f6f2e6;display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:27px;font-weight:700}
+.bar{position:absolute;left:0;right:0;bottom:0;height:88px;background:#15141c;color:#f6f2e6;display:flex;align-items:center;justify-content:flex-end;gap:26px;padding:0 56px;font-size:27px;font-weight:700}
 .bar b{font-family:U;font-size:60px;color:#cbff29;line-height:1;padding-bottom:10px}
-</style><div class="lines"></div><div class="card"><h1>${escape(title)}</h1></div><div class="section">${escape(sections[0])}</div><div class="bar"><b>frp</b><span>Free-Range Picks</span></div>`;
+</style><div class="lines"></div><div class="card"><h1>${escape(title)}</h1></div><div class="section">${escape(sections[0])}</div><div class="bar"><span>Free-Range Picks</span><b>frp</b></div>`;
 
 mkdirSync('public/share', { recursive: true });
 const work = mkdtempSync(join(tmpdir(), 'frp-share-'));

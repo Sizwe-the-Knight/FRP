@@ -41,6 +41,7 @@
 .frp .magazine-section h2:has(+.section-note) { margin-bottom:6px; }
 .section-note { font-size:16px; line-height:1.6; padding-bottom:22px; }
 .prose ul { list-style:disc; }
+.prose ol { list-style:decimal; }
 .magazine-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
 .magazine-grid .frp-story { min-width:0; width:auto; }
 .magazine-grid .story-illustration { height:210px; }
