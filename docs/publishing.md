@@ -36,6 +36,7 @@ Open the matching X post with the same section name.
 - Set `featured: true` for the homepage cover. If several are marked, the lowest `order` wins; if none are marked, the first published entry is used.
 - Lower `order` values appear first. The homepage's Fresh Drops carousel shows every article, whatever its section; below it are the first two Current entries and the first Boiling Point and Reservoir entries. The magazine lists every eligible entry under its assigned labels.
 - Choose an existing `art` motif (`flower`, `folder`, `flame`, `evaporated`) and `color` (`pink`, `lime`, `orange`, `purple`). No new image download is needed.
+- Explain a tech word by linking to its card: `[LLM](../../setup/#word-llm)`. Readers can tap it for a one-sentence meaning. Words live in `src/lib/glossary.ts` and appear on Know My Setup; a link to a word that is not there stops the build.
 - Run `npm.cmd run share-images` after adding an article or changing a title. It draws the preview image X and WhatsApp show for each link, using Microsoft Edge, into `public/share/`. Without one, the link uses the general FRP image.
 - `categories`, `keywords`, `aliases`, `replaces` and `repositoryUrl` help discovery. `replaces` means a possible alternative to investigate, not proven feature equivalence; search results say so. List each product by the name people type (`Premiere Pro`, `CapCut`), since an exact name always finds the article. Search does not read remote repositories.
 

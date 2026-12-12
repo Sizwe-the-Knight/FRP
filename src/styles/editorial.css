@@ -80,6 +80,31 @@
 .equipment-note h3 { font-family:'Bricolage Grotesque'; font-size:25px; font-weight:800; margin:10px 0; }
 .equipment-note p { font-size:14px; line-height:1.7; }
 .equipment-note.purple { color:var(--cream); }
+/* The word someone just tapped through to. */
+:is(.equipment-note,.lingo-card) { scroll-margin-top:24px; }
+:is(.equipment-note,.lingo-card):target { outline:4px solid var(--blue); outline-offset:6px; }
+.lingo { border-top:2px solid var(--ink); }
+.lingo-group+.lingo-group { margin-top:38px; }
+.lingo-group h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:25px; font-weight:800; letter-spacing:-.03em; }
+.lingo-group>p { font-size:15px; margin-bottom:18px; }
+.lingo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.lingo-card { padding:18px 20px; border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); }
+.lingo-card:nth-child(even) { border-radius:22px 4px 22px 4px; }
+.lingo-card.pink { background:var(--pink); }.lingo-card.lime { background:var(--lime); }.lingo-card.orange { background:var(--orange); }
+.lingo-card h4 { font-family:'Bricolage Grotesque',sans-serif; font-size:21px; font-weight:800; line-height:1.15; margin:0 0 8px; }
+.lingo-card h4 small { display:block; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; margin-top:4px; }
+.lingo-card p { font-size:14px; line-height:1.6; }
+/* Tap-to-explain words in articles. Phones get a card at the bottom of the screen, wider screens get it beside the word. */
+.prose button.tap-word { display:inline; min-height:0; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; line-height:inherit; text-align:inherit; text-transform:none; cursor:help; text-decoration:underline dotted var(--blue) 2.5px; text-underline-offset:4px; }
+.prose button.tap-word:is(:hover,:focus-visible) { background:var(--lime); }
+.prose button.tap-word:focus-visible { outline:3px solid #ff3ca3; outline-offset:3px; }
+.tap-card { position:fixed; inset:auto 16px 16px; width:auto; max-width:420px; margin:0 auto; padding:20px 22px; border:3px solid var(--ink); background:var(--cream); color:var(--ink); box-shadow:6px 6px 0 var(--ink); font-size:16px; font-weight:400; line-height:1.6; }
+.tap-card b { display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:23px; font-weight:800; line-height:1.2; margin-bottom:8px; }
+.tap-card b small { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; }
+.tap-card .tap-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:14px; font-size:14px; font-weight:700; }
+.tap-card .tap-actions button { min-height:44px; padding:8px 16px; border:2px solid var(--ink); background:var(--lime); color:var(--ink); font:inherit; cursor:pointer; }
+@supports (position-area:bottom) { @media(min-width:681px) { .tap-card { inset:auto; width:340px; margin:10px 0; position-area:bottom span-right; position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline; } } }
+.port-guide .port-picker { align-self:center; }
 .setup-comparison { padding:40px 6% 60px; background:var(--purple); color:var(--cream); border-block:3px solid var(--ink); }
 .setup-comparison>p { max-width:780px; line-height:1.8; }
 .setup-comparison h2 { scroll-margin-top:20px; }
@@ -103,10 +128,10 @@
 .setup-comparison .verdict-partial .verdict-headline { border-style:dashed; }
 .setup-comparison .verdict-no .verdict-headline { background:var(--orange); }
 .contribution-steps { background:var(--pink); border:3px solid var(--ink); padding:25px; }
-@media(max-width:1050px){.magazine-grid,.equipment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }}
+@media(max-width:1050px){.magazine-grid,.equipment-grid,.lingo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }}
 @media(max-width:680px){
  .frp-nav nav a { min-height:44px; }.editorial-nav { padding:18px 6%;gap:16px;align-items:flex-start; }.editorial-nav nav { gap:0 16px;font-size:12px;justify-content:flex-end; }
- .magazine-grid,.equipment-grid,.device-fields { grid-template-columns:1fr; }.magazine-heading { padding:35px 6%; }.article-heading { padding:32px 6%; }.article-heading>p { font-size:16px; }.article-reading { padding:25px 6% 45px; }
+ .magazine-grid,.equipment-grid,.lingo-grid,.device-fields { grid-template-columns:1fr; }.magazine-heading { padding:35px 6%; }.article-heading { padding:32px 6%; }.article-heading>p { font-size:16px; }.article-reading { padding:25px 6% 45px; }
  .requirements-list dl { grid-template-columns:1fr; }.requirements-list dt { border-bottom:0;padding-bottom:0; }.requirements-list dd { padding-top:4px; }.article-reality,.selected-requirements,.comparison-result { padding:20px; }.setup-comparison fieldset { padding:15px; }.equipment-heading .setup-visual { min-height:280px; }.equipment-heading.frp-setup { padding-top:30px; }.section-links { gap:10px; }.section-links a { font-size:12px; }.magazine-section { padding-top:30px; }
 }
 @media(prefers-reduced-motion:reduce){.frp a.frp-story:hover,.frp a.frp-cta:hover,.frp .external-link .external-arrow { transform:none; }}

@@ -1,5 +1,7 @@
 ---
 import { markExternalLinks } from '../../lib/links';
-const html = markExternalLinks(await Astro.slots.render('default'));
+import { markTapWords } from '../../lib/glossary';
+import { withBase } from '../../lib/paths';
+const html = markTapWords(markExternalLinks(await Astro.slots.render('default')), withBase('/setup/'));
 ---
 <div class="prose" set:html={html} />

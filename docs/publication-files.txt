@@ -76,3 +76,5 @@ src/styles/magicpath-global.css
 tests/editorial.test.mjs
 tests/live-content-types.ts
 tsconfig.json
+src/components/editorial/SetupGuides.tsx
+src/lib/glossary.ts
