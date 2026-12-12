@@ -20,5 +20,6 @@ try {
  const output=files('dist').map(f=>readFileSync(f,'utf8')).join('\n');for(const status of ['draft','withdrawn']){assert.ok(!output.includes('PRIVATE_BODY_'+status));assert.ok(!output.includes('PRIVATE_TITLE_'+status));}
  const external=files('dist').filter(f=>f.endsWith('.html')).flatMap(f=>readFileSync(f,'utf8').match(/<a [^>]*href="https?:[^>]*>/g)??[]);
  assert.ok(external.length>0);for(const tag of external)assert.ok(tag.includes('target="_blank"')&&tag.includes('rel="noopener"'),'External link must open a new tab: '+tag);
+ for(const page of files('dist').filter(f=>f.endsWith('.html'))){const csp=readFileSync(page,'utf8').match(/<meta http-equiv="content-security-policy" content="([^"]*)"/i)?.[1]??'';assert.match(csp,/script-src [^;]*'sha256-/,'Script lock missing: '+page);assert.ok(!/unsafe-|\*|https?:/.test(csp),'Script lock too loose: '+page);}
  console.log('Actual build: draft excluded; archive retained and labelled; withdrawal tombstone contains no private title/body.');
 } finally { for(const path of created)unlinkSync(path);writeFileSync('.local/publication-clean-build.log',build()); }

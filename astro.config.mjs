@@ -18,6 +18,13 @@ export default defineConfig({
   output: 'static',
   integrations: [react()],
   devToolbar: { enabled: false },
+  // Browsers only run scripts and styles built by FRP. Astro fingerprints each one and lists them in every page.
+  // Adding analytics, ads or embeds later means allowing that service here, and updating the privacy page.
+  security: {
+    csp: {
+      directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "form-action 'self'", "base-uri 'none'", "object-src 'none'"],
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
     server: {
