@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 const require = createRequire(import.meta.url);
 const root = dirname(require.resolve('astro/package.json'));
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-if (version !== '7.3.8') throw new Error('Reassess the Astro live-loader template fix for version ' + version);
+if (version !== '7.4.14') throw new Error('Reassess the Astro live-loader template fix for version ' + version);
 const path = join(root, 'templates/content/types.d.ts');
 let source = readFileSync(path, 'utf8');
 const edits = [
@@ -24,4 +24,4 @@ for (const [before, after] of edits) {
   source = source.replace(before, after);
 }
 writeFileSync(path, source);
-console.log('Astro 7.3.8 live-loader template constraints applied. Run astro sync to regenerate.');
+console.log('Astro 7.4.14 live-loader template constraints applied. Run astro sync to regenerate.');

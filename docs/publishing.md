@@ -64,4 +64,5 @@ The original MagicPath source archive and screenshots remain excluded from deplo
 
 - Recheck official sources when a project changes; update the review date and limitations. Archive an entry you cannot keep current.
 - The temporary `.local/phase2-content.mjs` was a one-time seed script. It is retained only as local history; **do not rerun it** because it overwrites articles. It is excluded from deployment and Git.
-- Preserve the guarded Astro 7.3.8 type-template workaround and direct declaration checks. Follow [Phase 1.1 diagnostics notes](phase-1.1-verification.md) before upgrading Astro. Do not edit generated declarations.
+- Preserve the guarded Astro 7.4.14 type-template workaround and direct declaration checks. Follow [Phase 1.1 diagnostics notes](phase-1.1-verification.md) before upgrading Astro. Do not edit generated declarations.
+- `package.json` overrides `css-what` to 8.1.0 because `svgo` 4.1.0, which Astro installs, still asks for the vulnerable 7.x line. Remove the override once `svgo` depends on `css-what` 8.1.0 or later.

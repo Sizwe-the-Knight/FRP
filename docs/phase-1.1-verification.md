@@ -32,6 +32,10 @@ If VS Code still shows the old four messages:
 
 The regenerated types are clean in the explicit compiler check. The live VS Code Problems panel could not be inspected, so editor-message disappearance is not asserted.
 
+### Update 2026-12-12: Astro 7.4.14
+
+The diagnosis above records the original Astro 7.3.8 investigation. Astro 7.4.14 still needs the workaround: its template is identical to 7.3.8's, and regenerating types without the patch reproduced the same four TS2344 errors. The patch is unchanged except that its guard now accepts only 7.4.14. Astro 7.5.1 extends the template with new collection APIs but leaves the patched lines as they were, so reassess again on that upgrade.
+
 ## Browser verification
 
 Final `npm.cmd run check` passed: zero Astro errors, warnings or hints, and zero targeted declaration/inference diagnostics with library checking enabled. `npm.cmd run build` passed and generated one static page.

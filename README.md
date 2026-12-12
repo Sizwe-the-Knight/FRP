@@ -4,7 +4,7 @@ Phase 2: a connected editorial MVP on the approved MagicPath visual foundation. 
 
 ## Local development
 
-Requires Node 22.12+ (verified with Node 24.21) and npm.
+Requires Node 22.23.4+ (verified with Node 24.21) and npm.
 
 ```powershell
 $env:ASTRO_TELEMETRY_DISABLED='1'
@@ -20,7 +20,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Dependencies are already installed for this workspace. For a future clean install, use `npm.cmd ci`; the cache stays in `.npm-cache/`. Its postinstall applies a version-guarded Astro 7.3.8 type-template correction. See the [diagnosis and maintenance notes](docs/phase-1.1-verification.md). Stop the development server before running checks/builds.
+Dependencies are already installed for this workspace. For a future clean install, use `npm.cmd ci`; the cache stays in `.npm-cache/`. Its postinstall applies a version-guarded Astro 7.4.14 type-template correction. See the [diagnosis and maintenance notes](docs/phase-1.1-verification.md). Stop the development server before running checks/builds.
 
 ## Source organization
 
