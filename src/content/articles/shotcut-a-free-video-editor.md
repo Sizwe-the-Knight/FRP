@@ -42,7 +42,6 @@
   "description": "Cut footage, arrange a timeline and export a video. A starting point for people looking beyond CapCut.",
   "kind": "software",
   "sections": [
-    "Fresh Drops",
     "The Current"
   ],
   "categories": [

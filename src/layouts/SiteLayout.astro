@@ -1,12 +1,16 @@
 ---
 import '../styles/magicpath-global.css';
 import '../styles/fonts.css';
+// @ts-expect-error Build-time only; the project does not install Node type definitions.
+import { existsSync } from 'node:fs';
 import { withBase } from '../lib/paths';
-interface Props { title?: string; description?: string; noindex?: boolean; type?: 'website' | 'article'; }
+interface Props { title?: string; description?: string; noindex?: boolean; type?: 'website' | 'article'; share?: string; }
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const { title = 'FRP — Free-Range Picks', description = "The cool stuff you saw online, explained for the rest of us. Discover independent tools, open-source projects, and what's actually worth trying.", noindex = false, type = 'website' } = Astro.props;
+const { title = 'FRP — Free-Range Picks', description = "The cool stuff you saw online, explained for the rest of us. Discover independent tools, open-source projects, and what's actually worth trying.", noindex = false, type = 'website', share } = Astro.props;
 // Share cards need absolute URLs, so the image is only announced when the public site address is configured.
-const shareImage = Astro.site ? new URL(withBase('/share.png'), Astro.site).href : undefined;
+// Articles use their own card from `npm run share-images`; anything without one falls back to the general FRP card.
+const ownCard = share && existsSync(`public/share/${share}.png`);
+const shareImage = Astro.site ? new URL(withBase(ownCard ? `/share/${share}.png` : '/share.png'), Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -28,7 +32,7 @@ const shareImage = Astro.site ? new URL(withBase('/share.png'), Astro.site).href
       <meta property="og:image" content={shareImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Learn You Something. The cool stuff you saw online, explained for the rest of us." />
+      <meta property="og:image:alt" content={ownCard ? title : 'Learn You Something. The cool stuff you saw online, explained for the rest of us.'} />
       <meta name="twitter:card" content="summary_large_image" />
     </>}
     <title>{title}</title>

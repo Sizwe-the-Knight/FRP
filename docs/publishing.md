@@ -24,11 +24,19 @@ For an end-to-end publication-status test, `npm.cmd run test:publication` create
 
 ## Choose where a story appears
 
-`sections` can contain one or more of: Fresh Drops, The Current, Boiling Point, Evaporated, The Reservoir, From the Underground. These are editorial labels inside one collection. “Evaporated” is for sourced revisits, not an automatic claim that a project is dead. The Reservoir holds evergreen reading. Empty shelves remain honestly empty.
+`sections` holds exactly one of these, so each article has one home:
+
+- **The Current**: new finds and tech news.
+- **Boiling Point**: what's blowing up now, and whether it deserves to.
+- **The Reservoir**: older but useful guides and GitHubs.
+- **From the Underground**: small projects and community recommendations.
+
+Open the matching X post with the same section name.
 
 - Set `featured: true` for the homepage cover. If several are marked, the lowest `order` wins; if none are marked, the first published entry is used.
-- Lower `order` values appear first. The homepage takes Fresh Drops entries, the first two Current entries and the first Boiling Point/Evaporated entry. The magazine lists every eligible entry under its assigned labels.
+- Lower `order` values appear first. The homepage's Fresh Drops carousel shows every article, whatever its section; below it are the first two Current entries and the first Boiling Point and Reservoir entries. The magazine lists every eligible entry under its assigned labels.
 - Choose an existing `art` motif (`flower`, `folder`, `flame`, `evaporated`) and `color` (`pink`, `lime`, `orange`, `purple`). No new image download is needed.
+- Run `npm.cmd run share-images` after adding an article or changing a title. It draws the preview image X and WhatsApp show for each link, using Microsoft Edge, into `public/share/`. Without one, the link uses the general FRP image.
 - `categories`, `keywords`, `aliases`, `replaces` and `repositoryUrl` help discovery. `replaces` means a possible alternative to investigate, not proven feature equivalence; search results say so. List each product by the name people type (`Premiere Pro`, `CapCut`), since an exact name always finds the article. Search does not read remote repositories.
 
 ## Archive, withdraw or reorganize

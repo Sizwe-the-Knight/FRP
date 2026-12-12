@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test tests/editorial.test.mjs",
     "test:publication": "node scripts/verify-publication.mjs",
+    "share-images": "node scripts/share-images.mjs",
     "dev": "astro dev --host 127.0.0.1",
     "check": "astro check && node scripts/check-generated-types.mjs",
     "sync": "astro sync",

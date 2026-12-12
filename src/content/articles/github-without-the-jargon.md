@@ -54,8 +54,7 @@
   "description": "Repository, README, releases: a practical first visit, without pretending every ZIP is an app.",
   "kind": "guide",
   "sections": [
-    "The Reservoir",
-    "The Current"
+    "The Reservoir"
   ],
   "categories": [
     "Beginner guides"

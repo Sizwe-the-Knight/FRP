@@ -18,11 +18,19 @@ package-lock.json
 package.json
 public/icon.png
 public/share.png
+public/share/coqui-tts-voices-with-a-learning-curve.png
+public/share/free-download-real-costs.png
+public/share/github-without-the-jargon.png
+public/share/gpt-6-3-astra-should-you-care.png
+public/share/ollama-local-ai-starting-point.png
+public/share/shotcut-a-free-video-editor.png
+public/share/wan21-ai-video-is-not-a-small-download.png
 public/third-party-notices/Bricolage-Grotesque-OFL.txt
 public/third-party-notices/DM-Sans-OFL.txt
 public/third-party-notices/UnifrakturCook-OFL.txt
 scripts/check-generated-types.mjs
 scripts/patch-astro-types.mjs
+scripts/share-images.mjs
 scripts/verify-publication.mjs
 src/components/editorial/ArticleCard.tsx
 src/components/editorial/ExternalLink.tsx
@@ -42,6 +50,7 @@ src/content.config.ts
 src/content/articles/coqui-tts-voices-with-a-learning-curve.md
 src/content/articles/free-download-real-costs.md
 src/content/articles/github-without-the-jargon.md
+src/content/articles/gpt-6-3-astra-should-you-care.md
 src/content/articles/ollama-local-ai-starting-point.md
 src/content/articles/shotcut-a-free-video-editor.md
 src/content/articles/wan21-ai-video-is-not-a-small-download.md

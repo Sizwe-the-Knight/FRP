@@ -37,8 +37,7 @@
   "description": "An open video-generation project to understand before you install. Hardware and model choices matter.",
   "kind": "software",
   "sections": [
-    "Fresh Drops",
-    "The Current"
+    "Boiling Point"
   ],
   "categories": [
     "AI video"

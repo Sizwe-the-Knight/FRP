@@ -38,6 +38,9 @@
 .section-links a { border:2px solid var(--ink); padding:10px 15px; background:var(--lime); box-shadow:3px 3px 0 var(--ink); text-decoration:none; font-size:13px; }
 .magazine-section { padding:40px 6%; scroll-margin-top:20px; }
 .frp .magazine-section h2 { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(30px,4vw,48px); font-weight:800; letter-spacing:-.04em; margin-bottom:24px; }
+.frp .magazine-section h2:has(+.section-note) { margin-bottom:6px; }
+.section-note { font-size:16px; line-height:1.6; padding-bottom:22px; }
+.prose ul { list-style:disc; }
 .magazine-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
 .magazine-grid .frp-story { min-width:0; width:auto; }
 .magazine-grid .story-illustration { height:210px; }

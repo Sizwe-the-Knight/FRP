@@ -17,7 +17,7 @@ const visible = hasPublicBody(article);
 const rendered = visible ? await render(entry) : null;
 const Content = rendered?.Content;
 ---
-<EditorialLayout title={visible ? article.title : 'Article withdrawn'} description={visible ? article.description : 'This article has been withdrawn.'} noindex={!visible} type={visible ? 'article' : 'website'}>
+<EditorialLayout title={visible ? article.title : 'Article withdrawn'} description={visible ? article.description : 'This article has been withdrawn.'} noindex={!visible} type={visible ? 'article' : 'website'} share={visible ? article.slug : undefined}>
   {visible ? <article class="article-page">
     <header class={`article-heading ${article.color}`}><span class="frp-eyebrow">{article.sections.join(' / ')} · {article.kind}</span><h1>{article.title}</h1><p>{article.description}</p><p class="article-byline">By {article.author} · Sources reviewed <time datetime={article.reviewed!}>{article.reviewed}</time></p></header>
     <div class="article-reading">
@@ -31,5 +31,5 @@ const Content = rendered?.Content;
       <section class="article-sources"><h2>Sources & attribution</h2><p>Reviewed source material, not hands-on benchmark testing. Requirements may change; confirm with the project before installing.</p><ol>{article.sources.map(s => <li id={`source-${s.id}`}><ExternalLink href={s.url}>{s.title}</ExternalLink> — checked {s.checked}</li>)}</ol></section>
       <ShareLink client:load /><p><a href={withBase("/contribute/")}>Spotted an error? Suggest a correction →</a></p>
     </div>
-  </article> : <section class="article-reading"><h1>Article withdrawn.</h1><p>This entry is no longer available. It is excluded from FRP discovery and recommendations.</p><a href={withBase("/explore/")}>Back to The Current →</a></section>}
+  </article> : <section class="article-reading"><h1>Article withdrawn.</h1><p>This entry is no longer available. It is excluded from FRP discovery and recommendations.</p><a href={withBase("/explore/")}>Back to Explore →</a></section>}
 </EditorialLayout>

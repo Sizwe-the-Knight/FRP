@@ -54,7 +54,6 @@
   "description": "A tool for running supported AI models on your computer. The model you choose changes the hardware question.",
   "kind": "software",
   "sections": [
-    "Fresh Drops",
     "The Current"
   ],
   "categories": [

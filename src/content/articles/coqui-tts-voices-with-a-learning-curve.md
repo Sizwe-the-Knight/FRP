@@ -38,7 +38,6 @@
   "description": "A maintained speech toolkit for turning text into audio. Useful to investigate, but not a one-click voice studio.",
   "kind": "software",
   "sections": [
-    "Fresh Drops",
     "From the Underground"
   ],
   "categories": [

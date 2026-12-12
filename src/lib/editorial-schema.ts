@@ -1,6 +1,12 @@
 import { z } from 'astro/zod';
 
-export const sections = ['Fresh Drops', 'The Current', 'Boiling Point', 'Evaporated', 'The Reservoir', 'From the Underground'] as const;
+export const sections = ['The Current', 'Boiling Point', 'The Reservoir', 'From the Underground'] as const;
+export const sectionNotes: Record<(typeof sections)[number], string> = {
+  'The Current': 'New finds and tech news, minus the jargon.',
+  'Boiling Point': "What's blowing up right now, and whether it deserves to.",
+  'The Reservoir': 'Older, still useful. Guides and GitHubs worth keeping.',
+  'From the Underground': 'Small projects and the finds you put us onto.',
+};
 const text = z.string().trim().min(1);
 const https = z.url({ protocol: /^https$/ }).refine(value => value.startsWith('https://'), 'Use an official HTTPS URL');
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => !Number.isNaN(Date.parse(value)), 'Use YYYY-MM-DD');
@@ -17,7 +23,7 @@ export const articleSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: text, description: text, kind: z.enum(['software', 'guide', 'editorial']),
   status: z.enum(['draft', 'published', 'archived', 'withdrawn']).default('draft'),
-  sections: z.array(z.enum(sections)).min(1), categories: z.array(text).min(1),
+  sections: z.array(z.enum(sections)).length(1, 'Give each article exactly one section'), categories: z.array(text).min(1),
   keywords: z.array(text).default([]), aliases: z.array(text).default([]), replaces: z.array(text).default([]),
   featured: z.boolean().default(false), order: z.number().int().default(100),
   art: z.enum(['flower', 'folder', 'flame', 'evaporated']).default('flower'),
