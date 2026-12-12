@@ -1,6 +1,7 @@
 ---
 import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { TechArt } from '../components/frp/Artwork';
+import { ExternalLink } from '../components/editorial/ExternalLink';
 import { SetupCompare } from '../components/editorial/SetupCompare';
 import { articleCards } from '../lib/articles';
 const articles=(await articleCards()).filter(a=>a.kind==='software' && a.requirements);
@@ -15,8 +16,8 @@ const articles=(await articleCards()).filter(a=>a.kind==='software' && a.require
     <div class="equipment-note lime"><span aria-hidden="true">▰</span><h3>Storage</h3><p>Space for apps, files and downloaded models. Compare free space, not the drive's total capacity. Leave room for your operating system and project files too.</p></div>
   </div></section>
   <section class="article-reading equipment-help"><h2>Where do I find this?</h2>
-    <details open><summary>Windows</summary><p>Open Settings → System → About for processor, installed RAM, system type and Windows version. Search Start for “System Information” for more detail. Storage settings show drive usage. Task Manager's Performance area can show GPU information where supported; don't confuse shared memory with dedicated VRAM.</p><p><a href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device">Microsoft's device-information guide ↗</a></p></details>
-    <details><summary>macOS</summary><p>Open Apple menu → System Settings → General → About. Look for chip/processor and memory, then System Report for hardware details. Storage settings show available space. Apple silicon uses unified memory; do not enter that whole amount as dedicated GPU memory.</p><p><a href="https://support.apple.com/guide/system-information/welcome/mac">Apple's System Information guide ↗</a></p></details>
+    <details open><summary>Windows</summary><p>Open Settings → System → About for processor, installed RAM, system type and Windows version. Search Start for “System Information” for more detail. Storage settings show drive usage. Task Manager's Performance area can show GPU information where supported; don't confuse shared memory with dedicated VRAM.</p><p><ExternalLink href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device">Microsoft's device-information guide</ExternalLink></p></details>
+    <details><summary>macOS</summary><p>Open Apple menu → System Settings → General → About. Look for chip/processor and memory, then System Report for hardware details. Storage settings show available space. Apple silicon uses unified memory; do not enter that whole amount as dedicated GPU memory.</p><p><ExternalLink href="https://support.apple.com/guide/system-information/welcome/mac">Apple's System Information guide</ExternalLink></p></details>
     <details><summary>Linux or something unfamiliar</summary><p>Look for About or System Information in your desktop's Settings. Labels vary by distribution. Use its official help for hardware details, or leave the fields blank. You do not need to upload a system report.</p></details>
     <p class="small-note">Menu labels vary by version. These are general explanations, not instructions to upgrade or replace hardware. Do not share serial numbers or full system reports in public suggestions.</p>
   </section>

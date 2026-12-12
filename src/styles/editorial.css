@@ -1,5 +1,11 @@
 /* Editorial extensions reuse FRP's original palette, typography and artwork. */
 .frp a { color:inherit; text-underline-offset:4px; }
+/* Text links: underlined at rest, a highlighter sweep on hover. The arrow marks links that open a new tab. */
+:is(.article-reading,.selected-requirements,.comparison-result) a:not(.frp-cta) { text-decoration:underline; text-decoration-thickness:1.5px; background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 100%/0% 100%; box-decoration-break:clone; -webkit-box-decoration-break:clone; transition:background-size .22s ease-out; }
+:is(.article-reading,.selected-requirements,.comparison-result) a:not(.frp-cta):is(:hover,:focus-visible) { background-size:100% 100%; text-decoration-thickness:2.5px; }
+.external-arrow { display:inline-block; font-weight:700; transition:transform .18s ease-out; }
+.external-link:is(:hover,:focus-visible) .external-arrow { transform:translate(3px,-3px); }
+.external-link:active .external-arrow { transform:translate(6px,-6px); }
 .frp a:focus-visible,.frp summary:focus-visible { outline:3px solid #ff3ca3; outline-offset:5px; }
 .frp a.frp-cta { display:inline-flex; align-items:center; gap:15px; text-decoration:none; color:var(--ink); transition:transform .18s,box-shadow .18s; }
 .frp a.frp-cta:hover { transform:translate(-2px,-2px); }
@@ -99,5 +105,5 @@
  .magazine-grid,.equipment-grid,.device-fields { grid-template-columns:1fr; }.magazine-heading { padding:35px 6%; }.article-heading { padding:32px 6%; }.article-heading>p { font-size:16px; }.article-reading { padding:25px 6% 45px; }
  .requirements-list dl { grid-template-columns:1fr; }.requirements-list dt { border-bottom:0;padding-bottom:0; }.requirements-list dd { padding-top:4px; }.article-reality,.selected-requirements,.comparison-result { padding:20px; }.setup-comparison fieldset { padding:15px; }.equipment-heading .setup-visual { min-height:280px; }.equipment-heading.frp-setup { padding-top:30px; }.section-links { gap:10px; }.section-links a { font-size:12px; }.magazine-section { padding-top:30px; }
 }
-@media(prefers-reduced-motion:reduce){.frp a.frp-story:hover,.frp a.frp-cta:hover { transform:none; }}
+@media(prefers-reduced-motion:reduce){.frp a.frp-story:hover,.frp a.frp-cta:hover,.frp .external-link .external-arrow { transform:none; }}
 .frp.still a.frp-story:hover,.frp.still a.frp-cta:hover { transform:none; }

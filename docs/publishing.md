@@ -7,11 +7,11 @@ FRP has one [articles collection](../src/content/articles/). The magazine, homep
 1. Copy a similar Markdown file inside the articles folder. Use a lowercase filename with hyphens.
 2. Change `slug` to a unique, permanent URL name, for example `my-useful-tool`. Its address will be `/articles/my-useful-tool/`. Keep this slug after publication even when you change the headline.
 3. Set `status` to `draft` while researching. Drafts have no public route and are absent from search and browser metadata. This applies in local development too. Draft files still belong to the source tree: do not put secrets in them, especially before a future public GitHub release.
-4. Edit the metadata between the two `---` lines. Existing entries use JSON syntax (also valid YAML frontmatter): keep double quotes, commas between fields, and no trailing comma. Below the second `---`, write the article in Markdown. `##` starts a section, and `[label](https://official.example/path)` creates a link.
+4. Edit the metadata between the two `---` lines. Existing entries use JSON syntax (also valid YAML frontmatter): keep double quotes, commas between fields, and no trailing comma. Below the second `---`, write the article in Markdown. `##` starts a section, and `[label](https://official.example/path)` creates a link. Links to other sites automatically get an arrow and open in a new tab. In components, use [ExternalLink](../src/components/editorial/ExternalLink.tsx) for them.
 5. Fill in your own explanation, creator attribution and official links. Check each source yourself and record its check date. Do not copy a README. Distinguish developer claims, your opinion and hands-on tests. The current examples are documentation reviews, not performance tests.
 6. For software, supply all five `reality` answers and a `requirements` object. Unknown values should be `null`, never invented. See the requirements notes below.
 7. Set `status` to `published` only when the entry is reviewed and complete. Update `reviewed` to the review date. The schema enforces structural completeness; it cannot establish whether a claim is true.
-8. Stop the development server and run the checks below. Restart it to inspect the article, homepage, search and setup link. No deployment happens automatically.
+8. Stop the development server and run the checks below. Restart it to inspect the article, homepage, search and setup link. Nothing goes public until you push to `main`; that push publishes the site automatically once the checks pass.
 
 ```powershell
 npm.cmd run check
@@ -58,7 +58,7 @@ Configure only owner-approved destinations in [community.ts](../src/config/commu
 
 Keep submissions as suggestions until reviewed; nothing auto-publishes. Review licence/ownership claims and disclose conflicts. See [CONTRIBUTING](../CONTRIBUTING.md).
 
-The original MagicPath source archive and screenshots remain excluded from deployment and future Git staging pending rights review. Only the generated `dist` output is deployable. Publishing remains a separate, explicitly approved phase.
+The original MagicPath source archive and screenshots remain excluded from deployment and future Git staging pending rights review. Only the generated `dist` output is deployable. A push to `main` publishes, so only push what you are ready to make public.
 
 ## Maintenance
 

@@ -25,7 +25,9 @@ scripts/check-generated-types.mjs
 scripts/patch-astro-types.mjs
 scripts/verify-publication.mjs
 src/components/editorial/ArticleCard.tsx
+src/components/editorial/ExternalLink.tsx
 src/components/editorial/PolicyContact.astro
+src/components/editorial/Prose.astro
 src/components/editorial/RealityCheck.astro
 src/components/editorial/RequirementsList.tsx
 src/components/editorial/SetupCompare.tsx
@@ -49,6 +51,7 @@ src/lib/articles.ts
 src/lib/compatibility.ts
 src/lib/discovery.ts
 src/lib/editorial-schema.ts
+src/lib/links.ts
 src/lib/paths.ts
 src/lib/publication.ts
 src/pages/articles/[slug].astro

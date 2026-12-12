@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../lib/paths';
 import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { ExternalLink } from '../components/editorial/ExternalLink';
 import PolicyContact from '../components/editorial/PolicyContact.astro';
 const hostedOnPages = import.meta.env.FRP_HOSTING === 'github-pages';
 ---
@@ -13,7 +14,7 @@ const hostedOnPages = import.meta.env.FRP_HOSTING === 'github-pages';
     <p>Search and compatibility comparisons run locally in your browser using published article metadata. Search text and manually entered device answers stay in temporary page memory; the application does not send them to FRP or an external AI service, save them in browser storage, or put them in URLs. Reloading or leaving the page clears that application state. Your browser's own history, form-restoration and other features are outside FRP's control.</p>
     <p>A setup link may carry the selected article's slug in its URL fragment, not your device answers. The copy-link button accesses your clipboard only when you press it.</p>
     <h2>Site delivery and external websites</h2>
-    <p>The three fonts, styles, scripts and illustrations are served with this website. FRP does not request fonts from Google or embed third-party media or tracking scripts. Delivering site files still involves ordinary connection data, such as IP addresses and request details. The hosting provider may process this information under its own policies. {hostedOnPages ? <>This public beta is hosted on GitHub Pages. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> for its handling of technical connection data.</> : <>This is a local or preview build; the planned public host is GitHub Pages.</>}</p>
+    <p>The three fonts, styles, scripts and illustrations are served with this website. FRP does not request fonts from Google or embed third-party media or tracking scripts. Delivering site files still involves ordinary connection data, such as IP addresses and request details. The hosting provider may process this information under its own policies. {hostedOnPages ? <>This public beta is hosted on GitHub Pages. See <ExternalLink href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</ExternalLink> for its handling of technical connection data.</> : <>This is a local or preview build; the planned public host is GitHub Pages.</>}</p>
     <p>Following a project, repository, documentation or contact link takes you to an independent service with its own privacy practices. FRP does not control those services or your browser software.</p>
     <h2>Contributions</h2>
     <p>There is no submissions backend on this site. Suggestions and corrections are submitted as GitHub issues. Issues and their contents are public and subject to GitHub's practices. Do not submit credentials, private device reports or unnecessary personal information. Contributions require manual editorial review.</p>

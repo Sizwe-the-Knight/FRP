@@ -18,5 +18,7 @@ try {
  const archived=readFileSync('dist/articles/verification-only-archived/index.html','utf8');assert.ok(archived.includes('PRIVATE_BODY_archived'));assert.ok(archived.includes('Archived'));
  const withdrawn=readFileSync('dist/articles/verification-only-withdrawn/index.html','utf8');assert.ok(withdrawn.includes('Article withdrawn.'));assert.ok(withdrawn.includes('noindex'));
  const output=files('dist').map(f=>readFileSync(f,'utf8')).join('\n');for(const status of ['draft','withdrawn']){assert.ok(!output.includes('PRIVATE_BODY_'+status));assert.ok(!output.includes('PRIVATE_TITLE_'+status));}
+ const external=files('dist').filter(f=>f.endsWith('.html')).flatMap(f=>readFileSync(f,'utf8').match(/<a [^>]*href="https?:[^>]*>/g)??[]);
+ assert.ok(external.length>0);for(const tag of external)assert.ok(tag.includes('target="_blank"')&&tag.includes('rel="noopener"'),'External link must open a new tab: '+tag);
  console.log('Actual build: draft excluded; archive retained and labelled; withdrawal tombstone contains no private title/body.');
 } finally { for(const path of created)unlinkSync(path);writeFileSync('.local/publication-clean-build.log',build()); }

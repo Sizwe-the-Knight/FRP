@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { articleSchema } from '../src/lib/editorial-schema.ts';
 import { searchArticles } from '../src/lib/discovery.ts';
 import { compareRequirements, emptyDevice, verdict } from '../src/lib/compatibility.ts';
+import { markExternalLinks } from '../src/lib/links.ts';
 import { hasPublicBody, isDiscoverable } from '../src/lib/publication.ts';
 const articles = readdirSync('src/content/articles').filter(f=>f.endsWith('.md')).map(file=>{
   const raw=JSON.parse(readFileSync('src/content/articles/'+file,'utf8').split(/^---\s*$/m)[1]);
@@ -58,4 +59,9 @@ test('verdict says yes only when the documented basics are met',()=>{
   assert.equal(level(requirementsOf('wan21'),{...monster,vram:'8'}),'no');
   assert.equal(level(requirementsOf('ollama'),{...monster,os:'Windows'}),'partial');
   assert.equal(level(requirementsOf('ollama'),monster),'unknown');
+});
+test('links in article text open a new tab only when they leave FRP',()=>{
+  const html=markExternalLinks('<p><a href="https://www.shotcut.org/FAQ/">FAQ <em>here</em></a> <a href="/FRP/setup/">Setup</a> <a href="#top">Top</a></p>');
+  assert.match(html,/<a href="https:\/\/www\.shotcut\.org\/FAQ\/"[^>]*target="_blank" rel="noopener">FAQ <em>here<\/em>.*opens in a new tab/);
+  assert.ok(html.includes('<a href="/FRP/setup/">Setup</a> <a href="#top">Top</a>'));
 });
