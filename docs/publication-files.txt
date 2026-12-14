@@ -22,6 +22,7 @@ public/share/coqui-tts-voices-with-a-learning-curve.png
 public/share/free-download-real-costs.png
 public/share/github-without-the-jargon.png
 public/share/gpt-6-3-astra-should-you-care.png
+public/share/hyperframes-ai-video-editor.png
 public/share/ollama-local-ai-starting-point.png
 public/share/shotcut-a-free-video-editor.png
 public/share/wan21-ai-video-is-not-a-small-download.png
@@ -51,6 +52,7 @@ src/content/articles/coqui-tts-voices-with-a-learning-curve.md
 src/content/articles/free-download-real-costs.md
 src/content/articles/github-without-the-jargon.md
 src/content/articles/gpt-6-3-astra-should-you-care.md
+src/content/articles/hyperframes-ai-video-editor.md
 src/content/articles/ollama-local-ai-starting-point.md
 src/content/articles/shotcut-a-free-video-editor.md
 src/content/articles/wan21-ai-video-is-not-a-small-download.md

@@ -19,7 +19,7 @@ test('all source entries validate; public software is evidenced',()=>{
   assert.equal(articleSchema.safeParse({...shotcut,sources:[]}).success,false);
 });
 test('all five human prompts find useful articles; aliases, replacement, URL and empty states',()=>{
-  for(const [query,slug] of [['I want to make videos with AI.','wan21'],['I saw a free video editor.','shotcut'],['I want AI voices for my videos.','coqui'],['Can I run AI on my computer?','ollama'],['I saw a cool project on GitHub.','github']])assert.ok(searchArticles(articles,query)[0]?.article.slug.startsWith(slug),query);
+  for(const [query,slug] of [['I want to make videos with AI.','hyperframes'],['I saw a free video editor.','shotcut'],['I want AI voices for my videos.','coqui'],['Can I run AI on my computer?','ollama'],['I saw a cool project on GitHub.','github']])assert.ok(searchArticles(articles,query)[0]?.article.slug.startsWith(slug),query);
   for(const query of ['Shotcut','CapCut alternative','https://github.com/mltframework/shotcut','https://github.com/MLTFRAMEWORK/SHOTCUT.git?tab=readme-ov-file','https://github.com/mltframework/shotcut/releases'])assert.equal(searchArticles(articles,query,'name')[0]?.article.id,shotcut.id);
   for(const query of ['','  ','quantum toaster','https://github.com/unknown/unreviewed','https://github.com.evil.test/mltframework/shotcut'])assert.deepEqual(searchArticles(articles,query),[]);
 });

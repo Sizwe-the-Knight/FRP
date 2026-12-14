@@ -14,6 +14,8 @@ export const wordGroups: WordGroup[] = [
     { id: 'prompt', term: 'Prompt', short: 'Whatever you type to an AI. The clearer you ask, the better the answer.' },
     { id: 'parameters', term: '4B, 12B, 70B', aka: 'parameters', short: 'How big an AI is, in billions. Bigger is usually smarter, but needs a stronger computer.' },
     { id: 'token', term: 'Token', short: 'A small chunk of a word. AI reads and writes in tokens, and prices are often counted in them.' },
+    { id: 'agent', term: 'AI agent', short: 'An AI that does the job instead of only talking about it. It can open files, make things and fix them.' },
+    { id: 'credits', term: 'Credits', short: "Points you spend each time an app's AI does something. When they run out, you wait or pay." },
   ] },
   { title: 'GitHub words', note: 'For when the link opens a wall of files.', color: 'lime', words: [
     { id: 'github', term: 'GitHub', short: 'A website where people share and build software together. You can look around without an account.' },
